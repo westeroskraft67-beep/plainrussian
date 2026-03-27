@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>iPad OS Web</title>
+
+<style>
+body {
+  margin: 0;
+  background: #000;
+  font-family: Arial;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.ipad {
+  width: 900px;
+  height: 650px;
+  border-radius: 30px;
+  overflow: hidden;
+  background: url('https://picsum.photos/900/650') center/cover;
+  box-shadow: 0 0 50px black;
+  position: relative;
+}
+
+.screen {
+  backdrop-filter: blur(12px);
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.apps {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 20px;
+}
+
+.app {
+  background: rgba(255,255,255,0.2);
+  border-radius: 20px;
+  height: 90px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.app:hover {
+  background: rgba(255,255,255,0.4);
+}
+
+.window {
+  position: absolute;
+  top: 30px;
+  left: 30px;
+  width: 840px;
+  height: 580px;
+  background: white;
+  border-radius: 15px;
+  display: none;
+  flex-direction: column;
+}
+
+header {
+  background: #eee;
+  padding: 10px;
+}
+
+iframe {
+  flex: 1;
+  border: none;
+}
+
+.close {
+  float: right;
+  cursor: pointer;
+}
+
+.store {
+  padding: 20px;
+}
+
+button {
+  padding: 10px;
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="ipad">
+  <div class="screen">
+    <div class="apps" id="apps">
+
+      <div class="app" onclick="openSafari()">Safari</div>
+      <div class="app" onclick="openYouTube()">YouTube</div>
+      <div class="app" onclick="openStore()">App Store</div>
+
+    </div>
+  </div>
+
+  <div class="window" id="window">
+    <header>
+      App
+      <span class="close" onclick="closeApp()">✖</span>
+    </header>
+    <iframe id="frame"></iframe>
+    <div id="store" class="store" style="display:none;"></div>
+  </div>
+</div>
+
+<script>
+function openSafari() {
+  showFrame("https://www.google.com");
+}
+
+function openYouTube() {
+  showFrame("https://m.youtube.com");
+}
+
+function showFrame(url) {
+  document.getElementById("window").style.display = "flex";
+  document.getElementById("frame").style.display = "block";
+  document.getElementById("store").style.display = "none";
+  document.getElementById("frame").src = url;
+}
+
+function closeApp() {
+  document.getElementById("window").style.display = "none";
+  document.getElementById("frame").src = "";
+}
+
+function openStore() {
+  document.getElementById("window").style.display = "flex";
+  document.getElementById("frame").style.display = "none";
+
+  let store = document.getElementById("store");
+  store.style.display = "block";
+
+  store.innerHTML = `
+    <h2>App Store</h2>
+
+    <p>Snake Game</p>
+    <button onclick="installApp('Snake', snakeGame)">Скачать</button>
+
+    <p>Clicker Game</p>
+    <button onclick="installApp('Clicker', clickerGame)">Скачать</button>
+  `;
+}
+
+function installApp(name, gameFunc) {
+  let apps = document.getElementById("apps");
+
+  let div = document.createElement("div");
+  div.className = "app";
+  div.innerText = name;
+
+  div.onclick = () => gameFunc();
+
+  apps.appendChild(div);
+
+  alert(name + " установлен!");
+}
+
+function snakeGame() {
+  document.getElementById("window").style.display = "flex";
+  document.getElementById("frame").style.display = "none";
+
+  let store = document.getElementById("store");
+  store.style.display = "block";
+
+  store.innerHTML = "<h2>Snake (упрощённо)</h2><p>Игра загружена</p>";
+}
+
+function clickerGame() {
+  document.getElementById("window").style.display = "flex";
+  document.getElementById("frame").style.display = "none";
+
+  let store = document.getElementById("store");
+  store.style.display = "block";
+
+  let count = 0;
+
+  store.innerHTML = `
+    <h2>Clicker</h2>
+    <button onclick="this.innerText = ++count">Клик</button>
+  `;
+}
+</script>
+
+</body>
+</html>
